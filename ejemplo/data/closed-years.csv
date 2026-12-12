@@ -1,0 +1,9 @@
+anio,seccion,concepto,importe,nota
+2025,SALDO_INICIO,Santander,5000,
+2025,SALDO_INICIO,imaginBank,1200,
+2025,SALDO_FIN,Santander,7400,
+2025,SALDO_FIN,imaginBank,1700,
+2025,SALDO_FIN,Trade Republic,4000,
+2025,INGRESO,Nómina neta,28800,12 pagas
+2025,GASTO_CASA,Hipoteca + comunidad + seguro,6420,
+2025,GASTO_FUERA,Gasto personal,9500,Aproximado

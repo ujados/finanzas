@@ -1,0 +1,6 @@
+fecha,categoria,tipo,clase,nombre,isin,titulos,precio,importe,comision,retencion,descripcion
+2025-11-03,TRADING,BUY,FUND,iShares Core MSCI World (Acc),IE00B4L5Y983,20,100,-2000,,,Ejemplo
+2025-12-01,TRADING,BUY,FUND,iShares Core MSCI World (Acc),IE00B4L5Y983,20,110,-2200,,,Ejemplo
+2026-01-15,TRADING,BUY,STOCK,Ejemplo Corp,US0000000001,10,50,-500,-1,,Ejemplo
+2026-03-10,TRADING,SELL,STOCK,Ejemplo Corp,US0000000001,-10,62,620,-1,,Ejemplo
+2026-02-01,CASH,INTEREST_PAYMENT,,,,,,9.50,,-1.81,Ejemplo

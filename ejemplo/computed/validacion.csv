@@ -1,0 +1,47 @@
+tipo,nombre,valor,estado,detalle
+check,Movimientos en el ledger,104,OK,
+check,Sin etiquetar (categoría vacía),0,OK,
+check,En 'Sin categoría',0 mov. / 0 €,OK,Revísalos en la hoja Movimientos (filtro por categoría).
+check,Categorías fuera del catálogo (huérfanas),0,OK,
+check,Datos de Santander hasta,2026-04-06,OK,Saldo del último movimiento: 13722.26 €
+check,Datos de imaginBank hasta,2026-04-03,OK,Saldo del último movimiento: 2842.2 €
+check,Saldo encadenado Santander,0 días con salto,OK,
+check,Saldo encadenado imaginBank,0 días con salto,OK,
+check,Foto vs posiciones Trade Republic (2026-04-06),7600 vs 7600 €,OK,
+categoria,Alimentación - Restauración,19 mov. / -539.00 €,OK,GASTO
+categoria,Alimentación - Supermercado,13 mov. / -931.00 €,OK,GASTO
+categoria,Bizum enviado,6 mov. / -120.00 €,OK,GASTO
+categoria,Comisiones bancarias,0 mov. / 0.00 €,OK,GASTO
+categoria,Compras - Belleza/farmacia,0 mov. / 0.00 €,OK,GASTO
+categoria,Compras - Moda,0 mov. / 0.00 €,OK,EXTRAORDINARIO
+categoria,Compras - Online,2 mov. / -179.80 €,OK,EXTRAORDINARIO
+categoria,Compras - Otros,0 mov. / 0.00 €,OK,EXTRAORDINARIO
+categoria,Impuestos - IRPF,0 mov. / 0.00 €,OK,EXTRAORDINARIO
+categoria,Ingreso - Alquiler,7 mov. / 5950.00 €,OK,ALQUILER
+categoria,Ingreso - Finiquito,0 mov. / 0.00 €,OK,INGRESO_OTRO
+categoria,Ingreso - Intereses,0 mov. / 0.00 €,OK,INGRESO_OTRO
+categoria,Ingreso - Nómina,6 mov. / 14400.00 €,OK,NOMINA
+categoria,Mobiliario/Equipamiento,0 mov. / 0.00 €,OK,EXTRAORDINARIO
+categoria,Movimiento interno,6 mov. / -4800.00 €,OK,INTERNO
+categoria,Ocio - Eventos,0 mov. / 0.00 €,OK,GASTO
+categoria,Ocio - Gaming,0 mov. / 0.00 €,OK,GASTO
+categoria,Ocio - Lotería,0 mov. / 0.00 €,OK,GASTO
+categoria,Ocio - Otros,0 mov. / 0.00 €,OK,GASTO
+categoria,Ocio - Suscripciones,6 mov. / -77.94 €,OK,GASTO
+categoria,Otros - Revolut,0 mov. / 0.00 €,OK,GASTO
+categoria,Reembolso - Bizum amigos,6 mov. / 90.00 €,OK,GASTO
+categoria,Reembolso - Coinbase,0 mov. / 0.00 €,OK,GASTO
+categoria,Reembolso - Devolución,0 mov. / 0.00 €,OK,GASTO
+categoria,Reembolso - Lotería,0 mov. / 0.00 €,OK,GASTO
+categoria,Retirada efectivo,0 mov. / 0.00 €,OK,GASTO
+categoria,Salud,0 mov. / 0.00 €,OK,GASTO
+categoria,Sin categoría,0 mov. / 0.00 €,OK,GASTO
+categoria,Transferencia entrante (sin identificar),0 mov. / 0.00 €,OK,SIN_IDENTIFICAR
+categoria,Transferencia saliente (sin identificar),0 mov. / 0.00 €,OK,SIN_IDENTIFICAR
+categoria,Transporte - Combustible,0 mov. / 0.00 €,OK,GASTO
+categoria,Transporte - Público,6 mov. / -120.00 €,OK,GASTO
+categoria,Transporte - Taxi/VTC,0 mov. / 0.00 €,OK,GASTO
+categoria,Vivienda - Comunidad,7 mov. / -385.00 €,OK,PISO
+categoria,Vivienda - Hipoteca,7 mov. / -3150.00 €,OK,PISO
+categoria,Vivienda - Seguro,7 mov. / -210.00 €,OK,PISO
+categoria,Vivienda - Suministros,6 mov. / -262.80 €,OK,PISO

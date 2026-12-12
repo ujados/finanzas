@@ -1,0 +1,105 @@
+fecha,cuenta,concepto,importe,saldo,categoria
+2025-10-01,imaginBank,PRES.00000000001,-450,450,Vivienda - Hipoteca
+2025-10-01,imaginBank,SEGURO HOGAR EJEMPLO | Recibo mensual,-30,420,Vivienda - Seguro
+2025-10-02,imaginBank,COM.DE PROP.CL | Recibo de fincas,-55,365,Vivienda - Comunidad
+2025-10-02,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-62.4,5937.6,Alimentación - Supermercado
+2025-10-03,imaginBank,INMOGESTION SL | Alquiler piso Calle Falsa 123,850,1215,Ingreso - Alquiler
+2025-10-05,Santander,"Compra Netflix.com, Amsterdam, Tarjeta ****0000 , Comision 0,00",-12.99,5924.61,Ocio - Suscripciones
+2025-10-08,Santander,"Pago Movil En Restaurante El Ejemplo, Madrid Es, Tarj. :*000000",-38.5,5886.11,Alimentación - Restauración
+2025-10-09,Santander,Bizum A Favor De Amigo Uno Concepto: Cena,-20,5866.11,Bizum enviado
+2025-10-09,Santander,Bizum De Amiga Dos Concepto Cena,15,5881.11,Reembolso - Bizum amigos
+2025-10-12,Santander,"Pago Movil En Renfe Cercanias, Madrid Es, Tarj. :*000000",-20,5861.11,Transporte - Público
+2025-10-15,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-71.1,5790.01,Alimentación - Supermercado
+2025-10-18,Santander,"Pago Movil En Taberna La Prueba, Madrid Es, Tarj. :*000000",-24,5766.01,Alimentación - Restauración
+2025-10-20,imaginBank,IBERDROLA CLIENTES | Recibo luz,-41.3,1173.7,Vivienda - Suministros
+2025-10-25,Santander,Transferencia A Favor De Lucia Ejemplo Concepto: Inversion,-800,4966.01,Movimiento interno
+2025-10-27,Santander,"Transferencia Inmediata De Acme Software Sl, Concepto Nomina",2400,7366.01,Ingreso - Nómina
+2025-10-28,Santander,"Pago Movil En Bar Desconocido, Madrid Es, Tarj. :*000000",-15.5,7350.51,Alimentación - Restauración
+2025-11-01,imaginBank,PRES.00000000001,-450,723.7,Vivienda - Hipoteca
+2025-11-01,imaginBank,SEGURO HOGAR EJEMPLO | Recibo mensual,-30,693.7,Vivienda - Seguro
+2025-11-02,imaginBank,COM.DE PROP.CL | Recibo de fincas,-55,638.7,Vivienda - Comunidad
+2025-11-02,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-65.4,7285.11,Alimentación - Supermercado
+2025-11-03,imaginBank,INMOGESTION SL | Alquiler piso Calle Falsa 123,850,1488.7,Ingreso - Alquiler
+2025-11-05,Santander,"Compra Netflix.com, Amsterdam, Tarjeta ****0000 , Comision 0,00",-12.99,7272.12,Ocio - Suscripciones
+2025-11-08,Santander,"Pago Movil En Restaurante El Ejemplo, Madrid Es, Tarj. :*000000",-40.5,7231.62,Alimentación - Restauración
+2025-11-09,Santander,Bizum A Favor De Amigo Uno Concepto: Cena,-20,7211.62,Bizum enviado
+2025-11-09,Santander,Bizum De Amiga Dos Concepto Cena,15,7226.62,Reembolso - Bizum amigos
+2025-11-12,Santander,"Pago Movil En Renfe Cercanias, Madrid Es, Tarj. :*000000",-20,7206.62,Transporte - Público
+2025-11-15,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-73.1,7133.52,Alimentación - Supermercado
+2025-11-18,Santander,"Pago Movil En Taberna La Prueba, Madrid Es, Tarj. :*000000",-24,7109.52,Alimentación - Restauración
+2025-11-20,imaginBank,IBERDROLA CLIENTES | Recibo luz,-42.3,1446.4,Vivienda - Suministros
+2025-11-21,Santander,"Compra Www.amazon* Ab12cd, Luxembourg, Tarjeta ****0000 , Comision 0,00",-89.9,7019.62,Compras - Online
+2025-11-25,Santander,Transferencia A Favor De Lucia Ejemplo Concepto: Inversion,-800,6219.62,Movimiento interno
+2025-11-27,Santander,"Transferencia Inmediata De Acme Software Sl, Concepto Nomina",2400,8619.62,Ingreso - Nómina
+2025-11-28,Santander,"Pago Movil En Bar Desconocido, Madrid Es, Tarj. :*000000",-15.5,8604.12,Alimentación - Restauración
+2025-12-01,imaginBank,PRES.00000000001,-450,996.4,Vivienda - Hipoteca
+2025-12-01,imaginBank,SEGURO HOGAR EJEMPLO | Recibo mensual,-30,966.4,Vivienda - Seguro
+2025-12-02,imaginBank,COM.DE PROP.CL | Recibo de fincas,-55,911.4,Vivienda - Comunidad
+2025-12-02,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-68.4,8535.72,Alimentación - Supermercado
+2025-12-03,imaginBank,INMOGESTION SL | Alquiler piso Calle Falsa 123,850,1761.4,Ingreso - Alquiler
+2025-12-05,Santander,"Compra Netflix.com, Amsterdam, Tarjeta ****0000 , Comision 0,00",-12.99,8522.73,Ocio - Suscripciones
+2025-12-08,Santander,"Pago Movil En Restaurante El Ejemplo, Madrid Es, Tarj. :*000000",-42.5,8480.23,Alimentación - Restauración
+2025-12-09,Santander,Bizum A Favor De Amigo Uno Concepto: Cena,-20,8460.23,Bizum enviado
+2025-12-09,Santander,Bizum De Amiga Dos Concepto Cena,15,8475.23,Reembolso - Bizum amigos
+2025-12-12,Santander,"Pago Movil En Renfe Cercanias, Madrid Es, Tarj. :*000000",-20,8455.23,Transporte - Público
+2025-12-15,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-75.1,8380.13,Alimentación - Supermercado
+2025-12-18,Santander,"Pago Movil En Taberna La Prueba, Madrid Es, Tarj. :*000000",-24,8356.13,Alimentación - Restauración
+2025-12-20,imaginBank,IBERDROLA CLIENTES | Recibo luz,-43.3,1718.1,Vivienda - Suministros
+2025-12-25,Santander,Transferencia A Favor De Lucia Ejemplo Concepto: Inversion,-800,7556.13,Movimiento interno
+2025-12-27,Santander,"Transferencia Inmediata De Acme Software Sl, Concepto Nomina",2400,9956.13,Ingreso - Nómina
+2025-12-28,Santander,"Pago Movil En Bar Desconocido, Madrid Es, Tarj. :*000000",-15.5,9940.63,Alimentación - Restauración
+2026-01-01,imaginBank,PRES.00000000001,-450,1268.1,Vivienda - Hipoteca
+2026-01-01,imaginBank,SEGURO HOGAR EJEMPLO | Recibo mensual,-30,1238.1,Vivienda - Seguro
+2026-01-02,imaginBank,COM.DE PROP.CL | Recibo de fincas,-55,1183.1,Vivienda - Comunidad
+2026-01-02,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-71.4,9869.23,Alimentación - Supermercado
+2026-01-03,imaginBank,INMOGESTION SL | Alquiler piso Calle Falsa 123,850,2033.1,Ingreso - Alquiler
+2026-01-05,Santander,"Compra Netflix.com, Amsterdam, Tarjeta ****0000 , Comision 0,00",-12.99,9856.24,Ocio - Suscripciones
+2026-01-08,Santander,"Pago Movil En Restaurante El Ejemplo, Madrid Es, Tarj. :*000000",-44.5,9811.74,Alimentación - Restauración
+2026-01-09,Santander,Bizum A Favor De Amigo Uno Concepto: Cena,-20,9791.74,Bizum enviado
+2026-01-09,Santander,Bizum De Amiga Dos Concepto Cena,15,9806.74,Reembolso - Bizum amigos
+2026-01-12,Santander,"Pago Movil En Renfe Cercanias, Madrid Es, Tarj. :*000000",-20,9786.74,Transporte - Público
+2026-01-15,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-77.1,9709.64,Alimentación - Supermercado
+2026-01-18,Santander,"Pago Movil En Taberna La Prueba, Madrid Es, Tarj. :*000000",-24,9685.64,Alimentación - Restauración
+2026-01-20,imaginBank,IBERDROLA CLIENTES | Recibo luz,-44.3,1988.8,Vivienda - Suministros
+2026-01-25,Santander,Transferencia A Favor De Lucia Ejemplo Concepto: Inversion,-800,8885.64,Movimiento interno
+2026-01-27,Santander,"Transferencia Inmediata De Acme Software Sl, Concepto Nomina",2400,11285.64,Ingreso - Nómina
+2026-01-28,Santander,"Pago Movil En Bar Desconocido, Madrid Es, Tarj. :*000000",-15.5,11270.14,Alimentación - Restauración
+2026-02-01,imaginBank,PRES.00000000001,-450,1538.8,Vivienda - Hipoteca
+2026-02-01,imaginBank,SEGURO HOGAR EJEMPLO | Recibo mensual,-30,1508.8,Vivienda - Seguro
+2026-02-02,imaginBank,COM.DE PROP.CL | Recibo de fincas,-55,1453.8,Vivienda - Comunidad
+2026-02-02,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-74.4,11195.74,Alimentación - Supermercado
+2026-02-03,imaginBank,INMOGESTION SL | Alquiler piso Calle Falsa 123,850,2303.8,Ingreso - Alquiler
+2026-02-05,Santander,"Compra Netflix.com, Amsterdam, Tarjeta ****0000 , Comision 0,00",-12.99,11182.75,Ocio - Suscripciones
+2026-02-08,Santander,"Pago Movil En Restaurante El Ejemplo, Madrid Es, Tarj. :*000000",-46.5,11136.25,Alimentación - Restauración
+2026-02-09,Santander,Bizum A Favor De Amigo Uno Concepto: Cena,-20,11116.25,Bizum enviado
+2026-02-09,Santander,Bizum De Amiga Dos Concepto Cena,15,11131.25,Reembolso - Bizum amigos
+2026-02-12,Santander,"Pago Movil En Renfe Cercanias, Madrid Es, Tarj. :*000000",-20,11111.25,Transporte - Público
+2026-02-15,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-79.1,11032.15,Alimentación - Supermercado
+2026-02-18,Santander,"Pago Movil En Taberna La Prueba, Madrid Es, Tarj. :*000000",-24,11008.15,Alimentación - Restauración
+2026-02-20,imaginBank,IBERDROLA CLIENTES | Recibo luz,-45.3,2258.5,Vivienda - Suministros
+2026-02-21,Santander,"Compra Www.amazon* Ab12cd, Luxembourg, Tarjeta ****0000 , Comision 0,00",-89.9,10918.25,Compras - Online
+2026-02-25,Santander,Transferencia A Favor De Lucia Ejemplo Concepto: Inversion,-800,10118.25,Movimiento interno
+2026-02-27,Santander,"Transferencia Inmediata De Acme Software Sl, Concepto Nomina",2400,12518.25,Ingreso - Nómina
+2026-02-28,Santander,"Pago Movil En Bar Desconocido, Madrid Es, Tarj. :*000000",-15.5,12502.75,Alimentación - Restauración
+2026-03-01,imaginBank,PRES.00000000001,-450,1808.5,Vivienda - Hipoteca
+2026-03-01,imaginBank,SEGURO HOGAR EJEMPLO | Recibo mensual,-30,1778.5,Vivienda - Seguro
+2026-03-02,imaginBank,COM.DE PROP.CL | Recibo de fincas,-55,1723.5,Vivienda - Comunidad
+2026-03-02,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-77.4,12425.35,Alimentación - Supermercado
+2026-03-03,imaginBank,INMOGESTION SL | Alquiler piso Calle Falsa 123,850,2573.5,Ingreso - Alquiler
+2026-03-05,Santander,"Compra Netflix.com, Amsterdam, Tarjeta ****0000 , Comision 0,00",-12.99,12412.36,Ocio - Suscripciones
+2026-03-08,Santander,"Pago Movil En Restaurante El Ejemplo, Madrid Es, Tarj. :*000000",-48.5,12363.86,Alimentación - Restauración
+2026-03-09,Santander,Bizum A Favor De Amigo Uno Concepto: Cena,-20,12343.86,Bizum enviado
+2026-03-09,Santander,Bizum De Amiga Dos Concepto Cena,15,12358.86,Reembolso - Bizum amigos
+2026-03-12,Santander,"Pago Movil En Renfe Cercanias, Madrid Es, Tarj. :*000000",-20,12338.86,Transporte - Público
+2026-03-15,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-81.1,12257.76,Alimentación - Supermercado
+2026-03-18,Santander,"Pago Movil En Taberna La Prueba, Madrid Es, Tarj. :*000000",-24,12233.76,Alimentación - Restauración
+2026-03-20,imaginBank,IBERDROLA CLIENTES | Recibo luz,-46.3,2527.2,Vivienda - Suministros
+2026-03-25,Santander,Transferencia A Favor De Lucia Ejemplo Concepto: Inversion,-800,11433.76,Movimiento interno
+2026-03-27,Santander,"Transferencia Inmediata De Acme Software Sl, Concepto Nomina",2400,13833.76,Ingreso - Nómina
+2026-03-28,Santander,"Pago Movil En Bar Desconocido, Madrid Es, Tarj. :*000000",-15.5,13818.26,Alimentación - Restauración
+2026-04-01,imaginBank,PRES.00000000001,-450,2077.2,Vivienda - Hipoteca
+2026-04-01,imaginBank,SEGURO HOGAR EJEMPLO | Recibo mensual,-30,2047.2,Vivienda - Seguro
+2026-04-02,imaginBank,COM.DE PROP.CL | Recibo de fincas,-55,1992.2,Vivienda - Comunidad
+2026-04-02,Santander,"Pago Movil En Mercadona Madrid, Madrid Es, Tarj. :*000000",-55,13763.26,Alimentación - Supermercado
+2026-04-03,imaginBank,INMOGESTION SL | Alquiler piso Calle Falsa 123,850,2842.2,Ingreso - Alquiler
+2026-04-06,Santander,"Pago Movil En Restaurante El Ejemplo, Madrid Es, Tarj. :*000000",-41,13722.26,Alimentación - Restauración

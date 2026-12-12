@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Atajo del CLI: compila si hace falta y ejecuta sobre tu carpeta de datos.
+#   Carpeta de datos: --root <dir>, o la variable FINANZAS_HOME, o el directorio actual.
+#   Ejemplo: ./fz --root ejemplo        |   export FINANZAS_HOME=~/finanzas-datos; ./fz status
+set -euo pipefail
+REPO="$(cd "$(dirname "$0")" && pwd)"
+JAR="$REPO/target/finanzas.jar"
+if [[ ! -f "$JAR" ]] || [[ -n "$(find "$REPO/src" -newer "$JAR" -type f 2>/dev/null | head -1)" ]]; then
+  (cd "$REPO" && mvn -q -B -DskipTests package)
+fi
+exec java -jar "$JAR" "$@"

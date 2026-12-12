@@ -1,0 +1,22 @@
+# Compilación
+target/
+
+# Salidas generadas
+out/
+ejemplo/out/
+
+# Exports bancarios crudos
+/raw/
+
+# Red de seguridad: tus datos reales NUNCA van en este repo (viven en tu carpeta de datos, FINANZAS_HOME)
+/data/
+/computed/
+/reglas.csv
+*.xls
+*.xlsx
+
+# IDE / sistema
+.idea/
+*.iml
+.vscode/
+.DS_Store

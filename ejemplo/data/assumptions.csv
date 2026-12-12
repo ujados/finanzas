@@ -1,0 +1,7 @@
+clave,valor,descripcion
+alquiler_mensual,850,Alquiler mensual cobrado del piso (€)
+meses_alquiler_siguiente,12,Meses con alquiler el año siguiente
+gastos_puntuales_siguiente,1500,Gastos puntuales/extraordinarios previstos el año siguiente (€)
+meses_invirtiendo,12,Meses de aportación a inversión en el año en curso (proyección)
+meses_reales,,Vacío = automático (meses completos cubiertos por el ledger)
+meses_alquiler_restantes,,Vacío = automático (12 − meses reales)

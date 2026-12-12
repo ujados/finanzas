@@ -1,0 +1,61 @@
+fase,patron,categoria
+# Reglas genéricas incluidas en el programa. Tus reglas personales van en <datos>/reglas.csv y se aplican ANTES que estas.
+# Sintaxis de patron: términos separados por " & " (todos deben cumplirse), en minúsculas.
+#   texto -> contiene "texto"   ^texto -> empieza por "texto"   !texto -> NO contiene "texto"
+# fase: antes (gana a la memoria del histórico) | despues (si el histórico no decide) | ultimo (último recurso)
+antes,interest & !pinterest,Ingreso - Intereses
+antes,devolucion,Reembolso - Devolución
+antes,devolución,Reembolso - Devolución
+antes,com.de prop,Vivienda - Comunidad
+antes,iberdrola,Vivienda - Suministros
+antes,naturgy,Vivienda - Suministros
+antes,endesa,Vivienda - Suministros
+antes,aqualia,Vivienda - Suministros
+antes,canal de isabel,Vivienda - Suministros
+antes,bizum amazon,Compras - Online
+antes,bizum a favor de,Bizum enviado
+antes,bizum de,Reembolso - Bizum amigos
+despues,amazon prime,Ocio - Suscripciones
+despues,apple.com,Ocio - Suscripciones
+despues,netflix,Ocio - Suscripciones
+despues,spotify,Ocio - Suscripciones
+despues,hbo,Ocio - Suscripciones
+despues,disney,Ocio - Suscripciones
+despues,youtube,Ocio - Suscripciones
+despues,openai,Ocio - Suscripciones
+despues,icloud,Ocio - Suscripciones
+despues,amazon,Compras - Online
+despues,amzn,Compras - Online
+despues,aliexpress,Compras - Online
+despues,alipay,Compras - Online
+despues,uber,Transporte - Taxi/VTC
+despues,cabify,Transporte - Taxi/VTC
+despues,free now,Transporte - Taxi/VTC
+despues,bolt,Transporte - Taxi/VTC
+despues,paypal *,Compras - Online
+despues,transferencia & favor de,Bizum enviado
+despues,eess,Transporte - Combustible
+despues,gasolin,Transporte - Combustible
+despues,repsol,Transporte - Combustible
+despues,cepsa,Transporte - Combustible
+despues,galp,Transporte - Combustible
+despues,alimentacion,Alimentación - Supermercado
+despues,mercadona,Alimentación - Supermercado
+despues,carrefour,Alimentación - Supermercado
+despues,lidl,Alimentación - Supermercado
+despues,en dia ,Alimentación - Supermercado
+despues,alcampo,Alimentación - Supermercado
+despues,ahorramas,Alimentación - Supermercado
+despues,restaurante,Alimentación - Restauración
+despues,cafe,Alimentación - Restauración
+despues,pizz,Alimentación - Restauración
+despues,burger,Alimentación - Restauración
+despues,kebab,Alimentación - Restauración
+despues,cervec,Alimentación - Restauración
+despues,taberna,Alimentación - Restauración
+despues,renfe,Transporte - Público
+despues,cercanias,Transporte - Público
+despues,metro de madrid,Transporte - Público
+despues,parking,Transporte - Público
+despues,reintegro,Retirada efectivo
+despues,cajero,Retirada efectivo

@@ -1,0 +1,8 @@
+fase,patron,categoria
+# Reglas personales DE EJEMPLO (persona ficticia). Las tuyas van en reglas.csv de tu carpeta de datos.
+antes,inmogestion,Ingreso - Alquiler
+antes,acme software,Ingreso - Nómina
+antes,transferencia & lucia ejemplo,Movimiento interno
+antes,^pres.,Vivienda - Hipoteca
+antes,seguro hogar,Vivienda - Seguro
+ultimo,pago movil en,Alimentación - Restauración

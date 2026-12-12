@@ -1,0 +1,38 @@
+categoria,grupo
+Alimentación - Restauración,GASTO
+Alimentación - Supermercado,GASTO
+Bizum enviado,GASTO
+Comisiones bancarias,GASTO
+Compras - Belleza/farmacia,GASTO
+Compras - Moda,EXTRAORDINARIO
+Compras - Online,EXTRAORDINARIO
+Compras - Otros,EXTRAORDINARIO
+Impuestos - IRPF,EXTRAORDINARIO
+Ingreso - Alquiler,ALQUILER
+Ingreso - Finiquito,INGRESO_OTRO
+Ingreso - Intereses,INGRESO_OTRO
+Ingreso - Nómina,NOMINA
+Mobiliario/Equipamiento,EXTRAORDINARIO
+Movimiento interno,INTERNO
+Ocio - Eventos,GASTO
+Ocio - Gaming,GASTO
+Ocio - Lotería,GASTO
+Ocio - Otros,GASTO
+Ocio - Suscripciones,GASTO
+Otros - Revolut,GASTO
+Reembolso - Bizum amigos,GASTO
+Reembolso - Coinbase,GASTO
+Reembolso - Devolución,GASTO
+Reembolso - Lotería,GASTO
+Retirada efectivo,GASTO
+Salud,GASTO
+Sin categoría,GASTO
+Transferencia entrante (sin identificar),SIN_IDENTIFICAR
+Transferencia saliente (sin identificar),SIN_IDENTIFICAR
+Transporte - Combustible,GASTO
+Transporte - Público,GASTO
+Transporte - Taxi/VTC,GASTO
+Vivienda - Comunidad,PISO
+Vivienda - Hipoteca,PISO
+Vivienda - Seguro,PISO
+Vivienda - Suministros,PISO

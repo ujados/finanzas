@@ -1,0 +1,3 @@
+tipo,fecha,nombre,isin,titulos,transmision_o_importe,adquisicion,ganancia,retencion
+venta,2026-03-10,Ejemplo Corp,US0000000001,10,619.00,501.00,118.00,
+intereses,2026-02-01,Cuenta remunerada,,,9.50,,,-1.81
