@@ -2,6 +2,7 @@ package finanzas.excel;
 
 import finanzas.compute.CategoryMatrix;
 import finanzas.compute.Fiscal;
+import finanzas.compute.Forecasts.YearComparison;
 import finanzas.compute.Report;
 import finanzas.compute.Simulation;
 import finanzas.compute.Simulation.Column;
@@ -17,6 +18,7 @@ import finanzas.excel.Xlsx.Style;
 import finanzas.fn.Fn;
 import finanzas.io.Num;
 import finanzas.model.Movement;
+import finanzas.model.Records.Forecast;
 import finanzas.model.Records.Group;
 import finanzas.model.Records.Position;
 import finanzas.model.Records.Snapshot;
@@ -81,7 +83,9 @@ public final class ExcelReport {
 
     static List<Sheet> sheets(Report r, LocalDateTime now) {
         return Fn.concat(
-                List.of(readme(r, now), summary(r.summary()), simulation(r.sim()), netWorth(r), charts(r)),
+                List.of(readme(r, now), summary(r.summary()), simulation(r.sim())),
+                r.forecasts().isEmpty() ? List.of() : List.of(forecasts(r.forecasts())),
+                List.of(netWorth(r), charts(r)),
                 r.matrices().reversed().stream().map(ExcelReport::categories).toList(),
                 List.of(movements(r.ledger().movements())),
                 r.brokers().stream().map(b -> brokerDetail(b, r.latestPositions(b))).toList(),
@@ -137,10 +141,10 @@ public final class ExcelReport {
                         "Para corregir una categoría o un dato: edita el CSV (o vuelve a importar), y regenera el Excel.")),
                 paragraph("2 · Fechas de corte", cutoffs),
                 paragraph("3 · Actualización mensual (en el repo)", List.of(
-                        "1) Descarga los exports de los bancos soportados (Santander .xls, imaginBank .xls, Trade Republic CSV) y déjalos en raw/ de tu carpeta de datos.",
+                        "1) Descarga los exports de los bancos soportados (Santander .xls, imaginBank .xls, Trade Republic y MyInvestor CSV) y déjalos en raw/ de tu carpeta de datos.",
                         "2) ./fz ingest raw/*  → añade lo nuevo a data/movements.csv categorizado (reglas + histórico) y te enseña qué ha entrado.",
                         "3) Revisa los 'Sin categoría' (o cualquier categoría) editando data/movements.csv. Si un comercio se repite, añade una regla en reglas.csv (tu carpeta de datos).",
-                        "4) Actualiza data/positions.csv con los valores de tus brókers del día y ejecuta ./fz snapshot <fecha>  (saldos de banco del ledger + suma de posiciones).",
+                        "4) Actualiza data/positions.csv con los valores de tus brókers del día y ejecuta ./fz snapshot <fecha>  (saldos de banco del ledger + suma de posiciones). También guarda la previsión de ese día en data/forecasts.csv.",
                         "5) ./fz  → recalcula computed/ y genera out/gastos_central.xlsx.  6) git commit  ·  7) sube el Excel a Drive.")),
                 paragraph("4 · Cómo se calcula", List.of(
                         "Cada categoría pertenece a un grupo (data/categories.csv): NOMINA, ALQUILER, INGRESO_OTRO, INTERNO, SIN_IDENTIFICAR, PISO, EXTRAORDINARIO o GASTO.",
@@ -260,6 +264,87 @@ public final class ExcelReport {
         return row(c(label, text), c(f.apply(sim.actual()), amount), c(average, average == null ? text : amount),
                 c(f.apply(sim.yearEnd()), amount), c(f.apply(sim.nextYear()), amount));
     }
+
+    // =================================================================== Previsiones
+    private record ForecastField(String label, Style style, Function<Forecast, BigDecimal> value) {}
+
+    private static final int FORECAST_COLUMNS = 14, INCOME_COL = 2, EXPENSES_COL = 6, SAVINGS_COL = 7;
+
+    /** Lo que se puede comparar entre previsiones de un mismo año, en el orden de las columnas. */
+    private static List<ForecastField> closingFields(int year) {
+        return List.of(
+                new ForecastField("Ingresos", TD_EUR, Forecast::income),
+                new ForecastField("Gasto recurrente", TD_EUR, Forecast::recurringExpenses),
+                new ForecastField("Gasto extraord.", TD_EUR, Forecast::extraordinaryExpenses),
+                new ForecastField("Costes del piso", TD_EUR, Forecast::propertyCosts),
+                new ForecastField("Total gastos", TD_EUR, Forecast::expenses),
+                new ForecastField("Ahorro", TOT_EUR, Forecast::savings),
+                new ForecastField("% Ahorro", TD_PCT, Forecast::savingsRate),
+                new ForecastField("Patrim. fin " + year, TOT_EUR, Forecast::yearEndNetWorth));
+    }
+
+    private static List<ForecastField> contextFields(int year) {
+        return List.of(
+                new ForecastField("Patrim. ese día", TD_EUR, Forecast::netWorth),
+                new ForecastField("Ahorro " + (year + 1), TD_EUR, Forecast::nextYearSavings),
+                new ForecastField("Patrim. fin " + (year + 1), TD_EUR, Forecast::nextYearEndNetWorth));
+    }
+
+    private static Sheet forecasts(List<YearComparison> years) {
+        Block title = stack(
+                title("Previsiones · qué esperabas en cada fecha y en qué ha quedado",
+                        "Se guarda una con cada ./fz snapshot (data/forecasts.csv). Los gastos van en positivo."),
+                gap(1));
+        Block content = stack(title, stack(years.stream().map(ExcelReport::yearForecasts)));
+        Sheet sheet = Sheet.of("Previsiones", Fn.concat(List.of(26.0, 9.0), Collections.nCopies(FORECAST_COLUMNS - 3, 15.0), List.of(60.0)), content);
+
+        YearComparison latest = years.getFirst();
+        int n = latest.main().size(), firstRow = title.height() + 2; // banda de sección y cabecera
+        if (n < 2) return sheet;
+        return sheet.charts(List.of(new Chart(ChartType.LINE, "Cierre " + latest.year() + " previsto en cada fecha", range(0, firstRow, n), List.of(
+                new Series("Ingresos", range(INCOME_COL, firstRow, n), "1F4E78"),
+                new Series("Total gastos", range(EXPENSES_COL, firstRow, n), "C00000"),
+                new Series("Ahorro", range(SAVINGS_COL, firstRow, n), "00B050")),
+                0, content.height() + 1, 8, content.height() + 22, EUR0)));
+    }
+
+    private static Block yearForecasts(YearComparison y) {
+        List<ForecastField> closing = closingFields(y.year()), all = Fn.concat(closing, contextFields(y.year()));
+        List<String> columns = Fn.concat(List.of("Fecha", "Meses"), labels(all), List.of("Nota"));
+        String reference = y.actual().isPresent() ? "el resultado real" : "la última previsión";
+        return stack(
+                section("Cierre " + y.year() + " previsto en cada fecha", FORECAST_COLUMNS),
+                header(columns),
+                rows(y.main(), f -> forecastRow(dmy(f.date()), f, all)),
+                rows(y.actual().stream().toList(), f -> forecastRow("REAL " + y.year(), f, all)),
+                gap(1),
+                y.compared().isEmpty() ? Block.EMPTY : stack(
+                        section("Desviación: " + reference + " menos lo que se preveía", closing.size() + 2),
+                        header(Fn.concat(List.of("Prevista el", "Meses"), labels(closing))),
+                        stack(y.reference().stream().map(ref -> rows(y.compared(), f -> deviationRow(ref, f, closing)))),
+                        row(c("En gastos, positivo = has gastado más de lo previsto. En ingresos, ahorro y patrimonio, negativo = menos de lo previsto.", NOTE)),
+                        row(c("Los extraordinarios no se proyectan: cada previsión solo incluye los que ya habían ocurrido.", NOTE)),
+                        gap(1)),
+                y.alternatives().isEmpty() ? Block.EMPTY : stack(
+                        section("Otros escenarios que se calcularon (no se comparan)", FORECAST_COLUMNS),
+                        header(columns),
+                        rows(y.alternatives(), f -> forecastRow(dmy(f.date()) + " · " + f.scenario(), f, all)),
+                        gap(1)));
+    }
+
+    private static List<String> labels(List<ForecastField> fields) { return fields.stream().map(ForecastField::label).toList(); }
+
+    private static List<Cell> forecastRow(String label, Forecast f, List<ForecastField> fields) {
+        return Fn.concat(List.of(c(label, TD), c(f.actualMonths(), TD.fmt("0"))),
+                fields.stream().map(x -> c(x.value().apply(f), x.style())).toList(), List.of(c(f.note(), TD)));
+    }
+
+    private static List<Cell> deviationRow(Forecast reference, Forecast f, List<ForecastField> fields) {
+        return Fn.concat(List.of(c(dmy(f.date()), TD), c(f.actualMonths(), TD.fmt("0"))),
+                fields.stream().map(x -> c(difference(x.value().apply(reference), x.value().apply(f)), x.style())).toList());
+    }
+
+    private static BigDecimal difference(BigDecimal a, BigDecimal b) { return a == null || b == null ? null : a.subtract(b); }
 
     // =================================================================== Patrimonio
     private static Sheet netWorth(Report r) {

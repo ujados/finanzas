@@ -5,8 +5,8 @@ check,En 'Sin categoría',0 mov. / 0 €,OK,Revísalos en la hoja Movimientos (f
 check,Categorías fuera del catálogo (huérfanas),0,OK,
 check,Datos de Santander hasta,2026-04-06,OK,Saldo del último movimiento: 13722.26 €
 check,Datos de imaginBank hasta,2026-04-03,OK,Saldo del último movimiento: 2842.2 €
-check,Saldo encadenado Santander,0 días con salto,OK,
-check,Saldo encadenado imaginBank,0 días con salto,OK,
+check,Saldo día a día de Santander,cuadra,OK,
+check,Saldo día a día de imaginBank,cuadra,OK,
 check,Foto vs posiciones Trade Republic (2026-04-06),7600 vs 7600 €,OK,
 categoria,Alimentación - Restauración,19 mov. / -539.00 €,OK,GASTO
 categoria,Alimentación - Supermercado,13 mov. / -931.00 €,OK,GASTO

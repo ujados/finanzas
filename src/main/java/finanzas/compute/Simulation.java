@@ -56,7 +56,7 @@ public final class Simulation {
      */
     public static Period detectPeriod(Ledger ledger, Map<String, String> assumptions) {
         LocalDate cutoff = ledger.lastDateByAccount().values().stream().min(Comparator.naturalOrder())
-                .orElseThrow(() -> new IllegalStateException("Ledger vacío"));
+                .orElseThrow(() -> new IllegalStateException("Todavía no hay movimientos: importa primero algún extracto"));
         LocalDate lastFullMonth = cutoff.minusMonths(1);
         return new Period(intOr(assumptions, "anio", lastFullMonth.getYear()),
                 intOr(assumptions, "meses_reales", lastFullMonth.getMonthValue()), cutoff);
@@ -70,16 +70,9 @@ public final class Simulation {
                 Num.parseOrZero(a.get("gastos_puntuales_siguiente")),
                 intOr(a, "meses_invirtiendo", 12));
 
-        LocalDate d = p.from(), h = p.to();
         BigDecimal months = BigDecimal.valueOf(p.actualMonths()), twelve = BigDecimal.valueOf(12);
         BigDecimal monthlyInvestment = Num.sum(plan, PlanItem::monthlyEur);
-        Column actual = new Column(
-                ledger.sumGroup(d, h, Group.SALARY),
-                ledger.sumGroup(d, h, Group.EXPENSE),
-                ledger.sumGroup(d, h, Group.EXTRAORDINARY),
-                ledger.sumGroup(d, h, Group.RENT),
-                ledger.sumGroup(d, h, Group.PROPERTY),
-                monthlyInvestment.multiply(months));
+        Column actual = actual(ledger, p, monthlyInvestment);
 
         BigDecimal avgSalary = div(actual.salary(), months);
         BigDecimal avgRecurring = div(actual.recurringExpenses(), months);
@@ -99,6 +92,18 @@ public final class Simulation {
 
         return new Result(p.year(), p.actualMonths(), p.cutoff(), s, actual, yearEnd, next, avgSalary, avgRecurring, avgPropertyCosts,
                 current, yearEndNetWorth, nextYearEndNetWorth, monthlyInvestment, plan);
+    }
+
+    /** Lo que dice el ledger de los meses completos del periodo, sin proyectar nada. */
+    static Column actual(Ledger ledger, Period p, BigDecimal monthlyInvestment) {
+        LocalDate d = p.from(), h = p.to();
+        return new Column(
+                ledger.sumGroup(d, h, Group.SALARY),
+                ledger.sumGroup(d, h, Group.EXPENSE),
+                ledger.sumGroup(d, h, Group.EXTRAORDINARY),
+                ledger.sumGroup(d, h, Group.RENT),
+                ledger.sumGroup(d, h, Group.PROPERTY),
+                monthlyInvestment.multiply(BigDecimal.valueOf(p.actualMonths())));
     }
 
     private static BigDecimal div(BigDecimal a, BigDecimal b) {

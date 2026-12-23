@@ -2,8 +2,10 @@ package finanzas.io;
 
 import finanzas.fn.Fn;
 import finanzas.model.Movement;
+import finanzas.model.Records.BrokerMovement;
 import finanzas.model.Records.Category;
 import finanzas.model.Records.ClosedYearLine;
+import finanzas.model.Records.Forecast;
 import finanzas.model.Records.Group;
 import finanzas.model.Records.PlanItem;
 import finanzas.model.Records.Position;
@@ -12,6 +14,7 @@ import finanzas.model.Records.TrTransaction;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -25,8 +28,14 @@ import java.util.stream.Stream;
 public record DataStore(Path dir) {
 
     private static final List<String> MOVEMENT_HEADER = List.of("fecha", "cuenta", "concepto", "importe", "saldo", "categoria");
+    private static final List<String> POSITION_HEADER = List.of("fecha", "broker", "instrumento", "isin", "tipo", "valor", "coste");
+    private static final List<String> BROKER_MOVEMENT_HEADER = List.of("fecha", "broker", "concepto", "importe");
     private static final List<String> TR_HEADER = List.of("fecha", "categoria", "tipo", "clase", "nombre", "isin", "titulos",
             "precio", "importe", "comision", "retencion", "descripcion");
+    /** ingresos, gastos y tasa_ahorro se escriben para poder leer el CSV a simple vista, pero se calculan de los demás. */
+    private static final List<String> FORECAST_HEADER = List.of("fecha", "anio", "escenario", "meses_reales", "nomina", "alquiler",
+            "otros_ingresos", "gasto_recurrente", "gasto_extraordinario", "costes_piso", "ingresos", "gastos", "ahorro", "tasa_ahorro",
+            "patrimonio_fecha", "patrimonio_fin_anio", "ahorro_siguiente", "patrimonio_fin_siguiente", "nota");
 
     // ---------- lectura ----------
     public List<Movement> movements() throws IOException {
@@ -69,6 +78,20 @@ public record DataStore(Path dir) {
                 m.get("descripcion")));
     }
 
+    public List<BrokerMovement> brokerMovements() throws IOException {
+        return read("broker-movements.csv", m -> new BrokerMovement(date(m), m.get("broker"), m.get("concepto"), Num.parse(m.get("importe"))));
+    }
+
+    public List<Forecast> forecasts() throws IOException {
+        return read("forecasts.csv", m -> new Forecast(date(m), Integer.parseInt(m.get("anio").trim()), m.get("escenario").trim(),
+                Integer.parseInt(m.get("meses_reales").trim()), Num.parseOrZero(m.get("nomina")), Num.parseOrZero(m.get("alquiler")),
+                Num.parseOrZero(m.get("otros_ingresos")), Num.parseOrZero(m.get("gasto_recurrente")),
+                Num.parseOrZero(m.get("gasto_extraordinario")), Num.parseOrZero(m.get("costes_piso")), Num.parseOrZero(m.get("ahorro")),
+                Num.parse(m.get("patrimonio_fecha")), Num.parse(m.get("patrimonio_fin_anio")), Num.parse(m.get("ahorro_siguiente")),
+                Num.parse(m.get("patrimonio_fin_siguiente")), m.get("nota"))).stream()
+                .sorted(Comparator.comparing(Forecast::date)).toList();
+    }
+
     // ---------- escritura ----------
     public void saveMovements(List<Movement> movs) throws IOException {
         write("movements.csv", MOVEMENT_HEADER, movs, m -> Stream.of(m.date().toString(), m.account(), m.description(),
@@ -81,10 +104,30 @@ public record DataStore(Path dir) {
                 Stream.concat(Stream.of(s.date().toString()), accounts.stream().map(c -> Num.str(s.get(c)))));
     }
 
+    public void savePositions(List<Position> positions) throws IOException {
+        write("positions.csv", POSITION_HEADER, positions, p -> Stream.of(p.date().toString(), p.broker(), p.instrument(), p.isin(),
+                p.type(), Num.str(p.value()), Num.str(p.cost())));
+    }
+
     public void saveTrTransactions(List<TrTransaction> txs) throws IOException {
         write("tr-transactions.csv", TR_HEADER, txs, t -> Stream.of(t.date().toString(), t.category(), t.type(), t.assetClass(),
                 t.name(), t.isin(), Num.str(t.shares()), Num.str(t.price()), Num.str(t.amount()), Num.str(t.fee()),
                 Num.str(t.withholding()), t.description()));
+    }
+
+    public void saveBrokerMovements(List<BrokerMovement> movements) throws IOException {
+        write("broker-movements.csv", BROKER_MOVEMENT_HEADER, movements, m ->
+                Stream.of(m.date().toString(), m.broker(), m.description(), Num.str(m.amount())));
+    }
+
+    public void saveForecasts(List<Forecast> forecasts) throws IOException {
+        write("forecasts.csv", FORECAST_HEADER, forecasts, f -> Stream.of(
+                Stream.of(f.date().toString(), String.valueOf(f.year()), f.scenario(), String.valueOf(f.actualMonths())),
+                Stream.of(f.salary(), f.rent(), f.otherIncome(), f.recurringExpenses(), f.extraordinaryExpenses(), f.propertyCosts(),
+                        f.income(), f.expenses(), f.savings()).map(Num::money),
+                Stream.of(f.savingsRate().setScale(4, RoundingMode.HALF_UP).toPlainString(), Num.money(f.netWorth()),
+                        Num.money(f.yearEndNetWorth()), Num.money(f.nextYearSavings()), Num.money(f.nextYearEndNetWorth()), f.note()))
+                .flatMap(s -> s));
     }
 
     // ---------- utilidades ----------

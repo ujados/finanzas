@@ -1,0 +1,4 @@
+fecha,anio,escenario,meses_reales,nomina,alquiler,otros_ingresos,gasto_recurrente,gasto_extraordinario,costes_piso,ingresos,gastos,ahorro,tasa_ahorro,patrimonio_fecha,patrimonio_fin_anio,ahorro_siguiente,patrimonio_fin_siguiente,nota
+2026-02-06,2026,principal,1,28800.00,10200.00,0.00,3245.88,0.00,6951.60,39000.00,10197.48,28802.52,0.7385,18686.55,45088.86,27302.52,72391.38,
+2026-03-06,2026,principal,2,28800.00,10200.00,0.00,3287.88,89.90,6957.60,39000.00,10335.38,28664.62,0.7350,21385.86,45347.96,27254.52,72602.48,
+2026-04-06,2026,principal,3,28800.00,10200.00,0.00,3329.88,89.90,6963.60,39000.00,10383.38,28616.62,0.7338,24164.46,45694.35,27206.52,72900.87,

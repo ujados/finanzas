@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finanzas</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <h1>Finanzas</h1>
+    <nav aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#importar">1. Importar</a>
+      <a href="#movimientos">2. Categorías <span id="pending" class="badge" hidden></span></a>
+      <a href="#patrimonio">3. Patrimonio</a>
+      <a href="#excel">4. Excel</a>
+    </nav>
+  </header>
+  <div id="notice" role="status" hidden></div>
+  <main id="view" tabindex="-1"></main>
+  <footer>Carpeta de datos: <span id="folder"></span></footer>
+</body>
+</html>

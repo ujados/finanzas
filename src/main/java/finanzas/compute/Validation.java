@@ -103,26 +103,29 @@ public final class Validation {
                 .collect(Collectors.groupingBy(Movement::account, TreeMap::new,
                         Collectors.groupingBy(Movement::date, TreeMap::new, Collectors.toList())));
         return byAccountAndDay.entrySet().stream().map(e -> {
-            List<LocalDate> gaps = gaps(List.copyOf(e.getValue().values()));
-            return Check.of("Saldo encadenado " + e.getKey(), gaps.size() + " días con salto", gaps.isEmpty(), gapsDetail(gaps));
+            List<Gap> gaps = gaps(List.copyOf(e.getValue().values()));
+            return Check.of("Saldo día a día de " + e.getKey(), gaps.isEmpty() ? "cuadra" : gaps.size() + " día(s) que no cuadran",
+                    gaps.isEmpty(), gapsDetail(gaps));
         });
     }
 
-    /** Días (en orden) cuyo saldo no encadena con el cierre del día anterior. */
-    private static List<LocalDate> gaps(List<List<Movement>> days) {
+    /** Día cuyo saldo no encadena con el cierre del anterior, y por cuánto: negativo si falta un gasto (o sobra un ingreso). */
+    private record Gap(LocalDate date, BigDecimal difference) {}
+
+    private static List<Gap> gaps(List<List<Movement>> days) {
         return Fn.mapWithState(days, Optional.<BigDecimal>empty(), (previousClose, day) -> {
-            Optional<BigDecimal> match = previousClose.map(c -> c.add(Num.sum(day, Movement::amount)))
-                    .filter(expected -> day.stream().anyMatch(m -> m.balance().compareTo(expected) == 0));
-            boolean gap = previousClose.isPresent() && match.isEmpty();
-            return new Step<>(match.or(() -> Optional.of(likelyClose(day))),
-                    gap ? Optional.of(day.getFirst().date()) : Optional.<LocalDate>empty());
+            Optional<BigDecimal> expected = previousClose.map(c -> c.add(Num.sum(day, Movement::amount)));
+            BigDecimal close = expected.filter(x -> day.stream().anyMatch(m -> m.balance().compareTo(x) == 0))
+                    .orElseGet(() -> likelyClose(day));
+            return new Step<>(Optional.of(close), expected.map(close::subtract).filter(d -> d.signum() != 0)
+                    .map(d -> new Gap(day.getFirst().date(), d)));
         }).stream().flatMap(Optional::stream).toList();
     }
 
-    private static String gapsDetail(List<LocalDate> gaps) {
-        return gaps.isEmpty() ? "" : "Días: "
-                + gaps.stream().limit(MAX_GAPS).map(LocalDate::toString).collect(Collectors.joining(", "))
-                + (gaps.size() > MAX_GAPS ? " …" : "") + ". Hueco de movimientos, duplicado o export con saldo distinto.";
+    private static String gapsDetail(List<Gap> gaps) {
+        return gaps.isEmpty() ? "" : "Los movimientos guardados no explican el saldo que da el banco: falta alguno (o sobra) por esta diferencia. "
+                + gaps.stream().limit(MAX_GAPS).map(g -> g.date() + ": " + euros(g.difference())).collect(Collectors.joining("; "))
+                + (gaps.size() > MAX_GAPS ? " …" : ".");
     }
 
     /** Sin referencia previa: el saldo de cierre es el que no es "punto de partida" de otro apunte del día. */

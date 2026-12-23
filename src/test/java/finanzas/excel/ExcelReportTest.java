@@ -15,6 +15,7 @@ import java.util.List;
 import static finanzas.TestData.assertMoney;
 import static finanzas.TestData.bd;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ExcelReportTest {
 
@@ -22,7 +23,7 @@ class ExcelReportTest {
 
     private static Report withPositions(Report r, List<Position> positions) {
         return new Report(r.ledger(), r.sim(), r.summary(), r.matrices(), r.fiscal(), r.validation(), r.snapshots(),
-                positions, r.trTransactions());
+                positions, r.trTransactions(), r.forecasts());
     }
 
     private static Sheet sheet(Report r, String name) {
@@ -34,6 +35,28 @@ class ExcelReportTest {
         List<Cell> row = s.content().rows().stream()
                 .filter(f -> !f.isEmpty() && f.getFirst() != null && label.equals(f.getFirst().value())).findFirst().orElseThrow();
         return row.get(1).value();
+    }
+
+    @Test
+    void forecastsAreComparedWithTheLatestOne() throws Exception {
+        Report r = example();
+        Sheet s = sheet(r, "Previsiones");
+        var y = r.forecasts().getFirst();
+        assertEquals(3, y.main().size());
+        // Columna 7 = ahorro. La primera fila de datos está tras título (3 filas), banda y cabecera.
+        assertEquals(y.main().getFirst().savings(), s.content().cell(5, 7).value());
+        List<Cell> deviation = s.content().rows().stream().filter(f -> !f.isEmpty() && f.getFirst() != null
+                && "06/02/2026".equals(f.getFirst().value())).skip(1).findFirst().orElseThrow();
+        assertEquals(y.main().getLast().savings().subtract(y.main().getFirst().savings()), deviation.get(7).value());
+        assertEquals(5, s.charts().getFirst().categories().firstRow());
+    }
+
+    @Test
+    void withoutForecastsThereIsNoSheet() throws Exception {
+        Report r = example();
+        Report without = new Report(r.ledger(), r.sim(), r.summary(), r.matrices(), r.fiscal(), r.validation(), r.snapshots(),
+                r.positions(), r.trTransactions(), List.of());
+        assertTrue(ExcelReport.sheets(without, LocalDateTime.now()).stream().noneMatch(s -> s.name().equals("Previsiones")));
     }
 
     @Test

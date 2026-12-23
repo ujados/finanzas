@@ -16,7 +16,8 @@ import java.util.Optional;
 /** Todo lo calculado a partir de data/: lo que se persiste en computed/ y se pinta en el Excel. */
 public record Report(Ledger ledger, Simulation.Result sim, Summary.Result summary, List<CategoryMatrix.Result> matrices,
                      Fiscal.Result fiscal, Validation.Result validation, List<Snapshot> snapshots,
-                     List<Position> positions, List<TrTransaction> trTransactions) {
+                     List<Position> positions, List<TrTransaction> trTransactions,
+                     List<Forecasts.YearComparison> forecasts) {
 
     public static Report build(DataStore store) throws IOException {
         Ledger ledger = new Ledger(store.movements(), store.categories());
@@ -30,7 +31,8 @@ public record Report(Ledger ledger, Simulation.Result sim, Summary.Result summar
         Fiscal.Result fiscal = Fiscal.compute(trs);
         return new Report(ledger, sim, Summary.build(store.closedYears(), sim),
                 ledger.years().stream().map(y -> CategoryMatrix.build(ledger, y)).toList(),
-                fiscal, Validation.run(ledger, snaps, positions, fiscal.warnings()), snaps, positions, trs);
+                fiscal, Validation.run(ledger, snaps, positions, fiscal.warnings()), snaps, positions, trs,
+                Forecasts.compare(store.forecasts(), ledger, snaps));
     }
 
     public Optional<CategoryMatrix.Result> matrix(int year) {

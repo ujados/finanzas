@@ -1,0 +1,9 @@
+# Solo entra lo necesario para compilar. Nunca datos personales.
+*
+!pom.xml
+!src/
+!ejemplo/
+ejemplo/out/
+ejemplo/copias/
+**/*.xls
+**/*.xlsx

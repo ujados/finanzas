@@ -1,0 +1,13 @@
+# Arranque: docker compose up -d   → http://localhost:8750
+# Carpeta de datos: la de FINANZAS_DATOS o, si no, finanzas-datos junto a esta carpeta del código.
+services:
+  finanzas:
+    build: .
+    image: finanzas
+    container_name: finanzas
+    ports:
+      # Solo este ordenador: son datos personales y la página no tiene contraseña.
+      - "127.0.0.1:8750:8750"
+    volumes:
+      - "${FINANZAS_DATOS:-../finanzas-datos}:/datos"
+    restart: unless-stopped

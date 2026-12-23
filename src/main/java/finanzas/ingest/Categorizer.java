@@ -36,11 +36,18 @@ import java.util.stream.Stream;
 public final class Categorizer {
 
     public enum Source {
-        RULE("REGLA"), HISTORY("HISTORICO"), GENERIC_RULE("REGLA_GENERICA"), NONE("NINGUNA");
+        RULE("REGLA", "regla"), HISTORY("HISTORICO", "histórico"), GENERIC_RULE("REGLA_GENERICA", "regla genérica"),
+        NONE("NINGUNA", "⚠ REVISAR");
 
-        private final String code;
+        private final String code, label;
 
-        Source(String code) { this.code = code; }
+        Source(String code, String label) {
+            this.code = code;
+            this.label = label;
+        }
+
+        /** Texto con el que se explica de dónde sale la categoría de un movimiento nuevo. */
+        public String label() { return label; }
 
         /** Texto con el que sale en la auditoría. */
         public String code() { return code; }

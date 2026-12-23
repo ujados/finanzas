@@ -4,6 +4,7 @@ target/
 # Salidas generadas
 out/
 ejemplo/out/
+ejemplo/copias/
 
 # Exports bancarios crudos
 /raw/
@@ -11,6 +12,7 @@ ejemplo/out/
 # Red de seguridad: tus datos reales NUNCA van en este repo (viven en tu carpeta de datos, FINANZAS_HOME)
 /data/
 /computed/
+/copias/
 /reglas.csv
 *.xls
 *.xlsx
